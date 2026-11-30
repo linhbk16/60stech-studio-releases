@@ -1,0 +1,130 @@
+.dayo-home { background: var(--white); }
+.dayo-hero {
+  color: #f5f9ff;
+  background:
+    radial-gradient(ellipse at 80% 4%, #24569a 0%, transparent 57%),
+    linear-gradient(140deg, #0a1934, #0e2c59);
+}
+.dayo-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  align-items: center;
+  gap: clamp(1.8rem, 5vw, 4rem);
+  padding-block: clamp(2.8rem, 6vw, 5.2rem);
+}
+.dayo-hero h1 { max-width: 16ch; font-size: clamp(2rem, 3.7vw, 3.3rem); }
+.dayo-hero h1 em { color: #a5d2ff; }
+.dayo-hero .lead { color: #d8e7fb; max-width: 42ch; }
+.dayo-hero-actions { gap: .7rem; margin-top: 1.5rem; }
+.dayo-hero-actions .button { padding-inline: 1.2rem; }
+.dayo-zalo { background: #ffffff12; color: #fff; border-color: #a5d2ff85; }
+.dayo-zalo:hover { background: #ffffff26; border-color: #accbff; }
+.dayo-hero-media {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #adccff61;
+  border-radius: 1rem;
+  background: #132131;
+  box-shadow: 0 24px 65px #020b215e;
+}
+.dayo-hero-media img, .dayo-screens img, .dayo-result img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dayo-watch {
+  position: absolute;
+  inset-inline-start: .8rem;
+  inset-block-end: .8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  padding: .45rem .82rem;
+  border-radius: .55rem;
+  background: #101e39;
+  color: white;
+  font-weight: 700;
+}
+.dayo-hero-media:hover .dayo-watch { background: var(--accent); }
+.dayo-play {
+  border-block: .33rem solid transparent;
+  border-inline-start: .54rem solid currentColor;
+}
+.dayo-section { display: grid; gap: clamp(1.15rem, 3vw, 2rem); }
+.dayo-section-heading { max-width: 64ch; }
+.dayo-section-heading p { margin-top: .55rem; color: var(--muted); }
+.dayo-home h2 { text-wrap: pretty; }
+.dayo-band { background: #f2f7ff; border-block: 1px solid #e1ecfb; }
+.dayo-home [id] { scroll-margin-top: 1.25rem; }
+.dayo-demo {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.dayo-demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d1629;
+}
+.dayo-demo figcaption, .dayo-result figcaption, .dayo-screens figcaption {
+  padding: .72rem .92rem;
+  color: var(--muted);
+  font-size: .94rem;
+}
+.dayo-comparison { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: 1rem; }
+.dayo-compare-card, .dayo-screens figure, .dayo-features > li {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.dayo-compare-card h3 { color: var(--accent-dark); }
+.dayo-lesson-notes { padding: clamp(1rem, 3vw, 1.55rem); }
+.dayo-compare-title { margin: 1.25rem 0 .5rem; color: var(--ink); font-size: 1.2rem; font-weight: 750; }
+.dayo-lesson-notes > :not(h3, .dayo-compare-title) { color: var(--muted); }
+.dayo-lesson-notes ul { margin: .5rem 0 0; padding-inline-start: 1.2rem; }
+.dayo-lesson-notes li + li { margin-top: .45rem; }
+.dayo-result h3 { padding: .85rem .92rem; }
+.dayo-screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .9rem; }
+.dayo-screens a { display: block; }
+.dayo-screens a:focus-visible { outline-offset: -4px; }
+.dayo-screens figcaption { font-weight: 650; color: var(--ink); }
+.dayo-features, .dayo-tags { list-style: none; margin: 0; padding: 0; }
+.dayo-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+.dayo-features > li { padding: 1.1rem; }
+.dayo-features > li > p { margin-top: .55rem; color: var(--muted); }
+.dayo-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .85rem; }
+.dayo-tags li {
+  background: var(--tint);
+  color: var(--accent-dark);
+  border-radius: .42rem;
+  font-size: .88rem;
+  font-weight: 650;
+  padding: .23rem .53rem;
+}
+.dayo-faq { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 1rem 2rem; }
+.dayo-faq details:first-child { padding-top: 0; }
+.dayo-faq summary { padding-block: .3rem; }
+@media (max-width: 53rem) {
+  .dayo-hero-grid { grid-template-columns: 1fr; }
+  .dayo-hero h1 { max-width: 21ch; }
+  .dayo-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 44rem) {
+  .dayo-screens, .dayo-comparison, .dayo-faq { grid-template-columns: 1fr; }
+  .dayo-hero-grid { padding-block: 2.1rem; }
+  .dayo-hero h1 { font-size: clamp(1.95rem, 7vw, 2.65rem); }
+  .dayo-hero .lead { margin-top: .82rem; }
+  .dayo-watch { font-size: .88rem; }
+}
+@media (max-width: 30rem) {
+  .dayo-features { grid-template-columns: 1fr; }
+  .dayo-hero-actions .button { min-height: 2.95rem; padding-inline: .9rem; }
+}

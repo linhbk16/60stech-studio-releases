@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { LessonCarousel } from "../components/lesson-carousel";
 import { site } from "../lib/site";
 import "./home.css";
 
@@ -65,25 +66,22 @@ export default function HomePage() {
 
   return (
     <main id="main-content" className="dayo-home">
-      <section className="dayo-hero" aria-labelledby="home-title">
-        <div className="shell dayo-hero-grid">
-          <div className="dayo-hero-copy">
-            <h1 id="home-title">Soạn bài đến tối mà <em>slide vẫn chưa xong?</em></h1>
-            <p className="lead">
-              Nạp giáo án của thầy cô và mô tả cách muốn dạy. DayO dựng bài giảng để
-              thầy cô xem, chỉnh sửa và xuất slide hoặc video ngay trong app.
-            </p>
-            <div className="actions dayo-hero-actions">
-              <a className="button button-light" href="/download/">Tải DayO</a>
-              <a className="button dayo-zalo" href={site.zaloUrl}>Liên hệ Zalo</a>
-            </div>
+      <LessonCarousel>
+        <div className="hero-copy">
+          <h1 id="home-title">Soạn bài đến tối mà <em>slide vẫn chưa xong?</em></h1>
+          <p className="lead">
+            Nạp giáo án của thầy cô và mô tả cách muốn dạy. DayO dựng bài giảng để
+            thầy cô xem, chỉnh sửa và xuất slide hoặc video ngay trong app.
+          </p>
+          <div className="actions dayo-hero-actions">
+            <a className="button dayo-download" href="/download/">Tải DayO</a>
+            <a className="button dayo-zalo" href={site.zaloUrl}>Liên hệ Zalo</a>
           </div>
-          <a className="dayo-hero-media" href={hasDemo ? "#demo-title" : "#screens-title"}>
-            <Image src="/dayo-editor.webp" width={1280} height={720} sizes="(max-width: 850px) 94vw, 56vw" alt="Một bài giảng tiếng Anh lớp 5 mở trong trình chỉnh sửa DayO" preload />
-            <span className="dayo-watch">{hasDemo && <span className="dayo-play" aria-hidden="true" />}{hasDemo ? "Xem video demo" : "Xem màn hình DayO"}</span>
+          <a className="dayo-hero-detail" href={hasDemo ? "#demo-title" : "#screens-title"}>
+            {hasDemo ? "Xem video demo" : "Xem ảnh chụp app"}
           </a>
         </div>
-      </section>
+      </LessonCarousel>
 
       {hasDemo && (
         <section className="shell section-space dayo-section" aria-labelledby="demo-title">

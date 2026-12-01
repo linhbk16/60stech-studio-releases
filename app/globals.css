@@ -38,7 +38,8 @@ a { color: var(--blue-deep); text-underline-offset: .2em; }
 
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: rgba(251, 247, 239, .92);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -105,7 +106,7 @@ h3 { font-size: 1.12rem; line-height: 1.35; }
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
-  content: "+"; position: absolute; right: 0; top: 50%; translate: 0 -50%;
+  content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
   width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center;
   background: var(--blue-tint); color: var(--blue-deep); font-weight: 800;
 }
@@ -114,7 +115,7 @@ h3 { font-size: 1.12rem; line-height: 1.35; }
 
 [data-reveal] { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(28px); }
+  :root[data-motion] [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(28px); }
 }
 
 .site-footer { background: var(--ink); color: #c9cfe6; margin-top: 2rem; }

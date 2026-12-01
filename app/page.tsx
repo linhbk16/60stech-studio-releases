@@ -107,8 +107,20 @@ function hasMedia(name: string) {
   return existsSync(join(process.cwd(), "public", name));
 }
 
-function Shot({ src, alt, className, eager }: { src: string; alt: string; className?: string; eager?: boolean }) {
-  return <img className={className} src={media(src)} alt={alt} width={1600} height={900} loading={eager ? "eager" : "lazy"} decoding="async" />;
+function Shot({ src, alt, className, eager, large }: { src: string; alt: string; className?: string; eager?: boolean; large?: boolean }) {
+  return (
+    <img
+      className={className}
+      src={media(large ? src : `${src}-sm`)}
+      srcSet={large ? `${media(`${src}-sm`)} 720w, ${media(src)} 1600w` : undefined}
+      sizes={large ? "(max-width: 980px) 92vw, 640px" : undefined}
+      alt={alt}
+      width={1600}
+      height={900}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  );
 }
 
 const appSizes: Record<string, [number, number]> = {
@@ -160,7 +172,7 @@ export default function HomePage() {
 
           <div className="hero-stage" aria-label="Slide thật làm bằng Dayo">
             <figure className="stage-main">
-              <Shot src="slide-ocean-s01" alt="Bìa bài Giải cứu đại dương với cá heo và tàu ngầm" eager />
+              <Shot src="slide-ocean-s01" alt="Bìa bài Giải cứu đại dương với cá heo và tàu ngầm" eager large />
             </figure>
             <figure className="stage-card stage-a">
               <Shot src="slide-space-s04" alt="Trò chơi trắc nghiệm Trạm 7 trong bài Du hành vũ trụ" eager />
@@ -240,7 +252,7 @@ export default function HomePage() {
         </header>
         <div className="bento">
           <article className="tile tile-wide" data-reveal>
-            <Shot src="slide-bird-s05" alt="Tranh chim vàng anh có chú thích đặc điểm" />
+            <Shot src="slide-bird-s05" alt="Tranh chim vàng anh có chú thích đặc điểm" large />
             <div className="tile-copy">
               <h3>Tranh minh họa vẽ riêng cho từng bài</h3>
               <p>Nhân vật dẫn chuyện xuyên suốt, tranh đúng nội dung, sơ đồ và chú thích vẽ chính xác, không phải ảnh mạng ghép vào.</p>

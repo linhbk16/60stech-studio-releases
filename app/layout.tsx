@@ -1,26 +1,40 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { SiteMotion } from "../components/site-motion";
 import { site } from "../lib/site";
-import "@fontsource-variable/inter";
+import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+import "@fontsource/be-vietnam-pro/vietnamese-700.css";
+import "@fontsource/be-vietnam-pro/latin-400.css";
+import "@fontsource/be-vietnam-pro/latin-500.css";
+import "@fontsource/be-vietnam-pro/latin-600.css";
+import "@fontsource/be-vietnam-pro/latin-700.css";
+import "@fontsource/baloo-2/vietnamese-700.css";
+import "@fontsource/baloo-2/vietnamese-800.css";
+import "@fontsource/baloo-2/latin-700.css";
+import "@fontsource/baloo-2/latin-800.css";
 import "./globals.css";
 
-const description = "Nạp giáo án vào DayO và yêu cầu AI dựng slide PowerPoint hoặc video bài giảng có lồng tiếng.";
+const description = "Gửi giáo án hoặc gõ tên bài, Dayo dựng bài giảng điện tử có tranh, trò chơi, linh vật biết nói, giáo án Word và xuất PowerPoint, MP4, SCORM.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  icons: { icon: "/dayo-brand.png" },
-  title: { default: "DayO · Nạp giáo án, AI dựng bài giảng", template: "%s | DayO" },
+  icons: { icon: "/dayo-icon.svg" },
+  title: { default: "Dayo · AI soạn bài giảng cho giáo viên Mầm non, Tiểu học", template: "%s | Dayo" },
   description,
   openGraph: {
     type: "website",
     locale: "vi_VN",
     siteName: site.name,
-    images: [{ url: "/classroom.jpg", width: 1448, height: 1086, alt: "Ảnh minh họa lớp học" }],
+    description,
+    images: [{ url: "/media/slide-ocean-s01.webp", width: 1600, height: 900, alt: "Slide bìa bài Giải cứu đại dương làm bằng Dayo" }],
   },
 };
+
+export const viewport: Viewport = { themeColor: "#5b78f0" };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (

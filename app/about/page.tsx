@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import teacher from "../../public/teacher-preparing.jpg";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
-  description: "Tìm hiểu cách nạp giáo án và yêu cầu AI trong DayO dựng slide PowerPoint hoặc video bài giảng có lồng tiếng.",
+  description: "Tìm hiểu cách nạp giáo án và yêu cầu AI trong Dayo dựng slide PowerPoint hoặc video bài giảng có lồng tiếng.",
   alternates: { canonical: "/about/" },
 };
 
@@ -13,25 +11,20 @@ export default function AboutPage() {
     <main id="main-content">
       <section className="inner-hero about-hero shell" aria-labelledby="about-title">
         <div>
-          <p className="eyebrow">Về DayO</p>
+          <p className="eyebrow">Về Dayo</p>
           <h1 id="about-title">Bài giảng bắt đầu <em>từ giáo án của thầy cô.</em></h1>
           <p className="lead">
-            DayO giúp thầy cô tự làm bài giảng bằng AI. Nạp giáo án, mô tả cách muốn dạy
+            Dayo giúp thầy cô tự làm bài giảng bằng AI. Nạp giáo án, mô tả cách muốn dạy
             và chọn slide PowerPoint hoặc video có lồng tiếng tùy nhu cầu.
           </p>
-          <aside className="editorial-note" aria-label="Cách DayO hỗ trợ giáo viên">
+          <aside className="editorial-note" aria-label="Cách Dayo hỗ trợ giáo viên">
             <span className="note-rule" aria-hidden="true" />
             <p>AI dựng bản nháp từ giáo án và yêu cầu của thầy cô. Thầy cô xem lại, chỉnh nội dung rồi dùng cho lớp mình.</p>
           </aside>
         </div>
         <figure className="hero-photo">
-          <Image
-            src={teacher}
-            alt="Giáo viên đang xem lại giáo án bên cạnh máy tính"
-            sizes="(max-width: 900px) 100vw, 50vw"
-            preload
-          />
-          <figcaption>Ảnh minh họa chuẩn bị bài</figcaption>
+          <img src="/media/slide-plant-s24.webp" alt="Cô giáo áo dài trong slide củng cố bài Các bộ phận của thực vật" width={1600} height={900} />
+          <figcaption>Một slide trong bài TNXH 3 dựng bằng Dayo</figcaption>
         </figure>
       </section>
 
@@ -61,7 +54,7 @@ export default function AboutPage() {
             <h2 id="about-download">Tự chuẩn bị bài cho lớp mình</h2>
             <p>Bắt đầu với giáo án cho buổi học tiếp theo và yêu cầu AI dựng bản nháp.</p>
           </div>
-          <a className="button button-light" href="/download/">Ứng dụng DayO <span aria-hidden="true">↗</span></a>
+          <a className="button button-light" href="/download/">Ứng dụng Dayo <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>

@@ -1,5 +1,5 @@
 export const site = {
-  name: "DayO",
+  name: "Dayo",
   url: "https://dayo.com.vn",
   zaloUrl: "https://zalo.me/0378757198",
   windowsRelease: {

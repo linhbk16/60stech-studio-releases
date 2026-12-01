@@ -3,8 +3,8 @@ import { WindowsDownload } from "./windows-download";
 import { site } from "../../lib/site";
 
 export const metadata: Metadata = {
-  title: "Tải DayO",
-  description: "Tải ứng dụng DayO cho máy tính Windows 64-bit.",
+  title: "Tải Dayo",
+  description: "Tải ứng dụng Dayo cho máy tính Windows 10/11 64-bit.",
   alternates: { canonical: "/download/" },
 };
 
@@ -14,37 +14,45 @@ export default function DownloadPage() {
       <section className="inner-hero shell" aria-labelledby="download-title">
         <div>
           <p className="eyebrow">Ứng dụng cho máy tính</p>
-          <h1 id="download-title">Tải <em>{site.name}</em></h1>
-          <p className="lead">Nạp giáo án và giao yêu cầu để AI dựng bài giảng theo cách thầy cô muốn dạy.</p>
+          <h1 id="download-title">Tải <em>{site.name}</em> về máy</h1>
+          <p className="lead">Tải miễn phí. Cài xong, gửi giáo án hoặc gõ tên bài để Dayo dựng bài giảng đầu tiên.</p>
+          <img className="download-shot" src="/media/slide-rung-chuong.webp" alt="Trò chơi Rung chuông vàng chia đội làm bằng Dayo" width={1600} height={900} />
         </div>
-        <div className="download-card" data-reveal>
+        <div className="download-card">
           <div className="windows-mark" aria-hidden="true"><span /><span /><span /><span /></div>
-          <h2>Windows 64-bit</h2>
+          <h2>Windows 10/11 · 64-bit</h2>
+          <p className="version">Luôn là bản mới nhất. Cập nhật thì tải lại và cài đè, bài cũ giữ nguyên.</p>
           <WindowsDownload />
+          <a className="text-link" href={site.zaloUrl}>Cần giúp cài đặt? Nhắn Zalo</a>
         </div>
       </section>
 
       <section className="workflow" aria-labelledby="install-title">
-        <div className="shell about-details" data-reveal>
+        <div className="shell about-details">
           <h2 id="install-title">Cài đặt và bắt đầu</h2>
           <ol className="install-steps">
-            <li><strong>Tải bộ cài.</strong> Trên máy tính Windows, bấm nút tải và chờ file lưu xong.</li>
-            <li><strong>Chạy file .exe.</strong> Mở file vừa tải và làm theo hướng dẫn trên màn hình.</li>
-            <li><strong>Mở DayO.</strong> Nạp giáo án rồi nhập yêu cầu cho bài giảng.</li>
+            <li><strong>Tải bộ cài.</strong> Bấm nút tải, chờ file <code>Dayo-setup.exe</code> lưu xong.</li>
+            <li><strong>Chạy file vừa tải.</strong> Nếu Windows hiện “Windows protected your PC”, bấm <em>More info</em> rồi <em>Run anyway</em>.</li>
+            <li><strong>Đăng nhập bằng Google.</strong> Nhắn Zalo để được hướng dẫn và nạp credit.</li>
+            <li><strong>Tạo bài đầu tiên.</strong> Bấm “Tạo bài giảng mới”, gửi giáo án hoặc gõ tên bài.</li>
           </ol>
         </div>
       </section>
 
-      <section className="shell section-space about-details" aria-labelledby="questions-title" data-reveal>
-        <h2 id="questions-title">Câu hỏi thường gặp</h2>
+      <section className="shell section-space about-details" aria-labelledby="questions-title">
+        <h2 id="questions-title">Câu hỏi khi cài đặt</h2>
         <div className="faq">
           <details>
-            <summary>Tải app có cần tài khoản GitHub không?</summary>
-            <p>Bản phát hành công khai trên GitHub. Thầy cô có thể tải mà không cần đăng nhập.</p>
+            <summary>Tải có cần tài khoản GitHub không?</summary>
+            <p>Không cần. Bộ cài để công khai, bấm là tải.</p>
           </details>
           <details>
-            <summary>Tôi có thể xem website trên điện thoại không?</summary>
-            <p>Có. Bạn có thể xem quy trình và lưu lại link trang này trên điện thoại. Ứng dụng dành cho máy tính Windows.</p>
+            <summary>Tôi đang xem trên điện thoại thì sao?</summary>
+            <p>Dayo chạy trên máy tính Windows. Thầy cô lưu link dayo.com.vn/download rồi mở trên máy tính để tải.</p>
+          </details>
+          <details>
+            <summary>Máy Mac dùng được không?</summary>
+            <p>Hiện chưa có bản cho Mac. Bên em sẽ báo khi có.</p>
           </details>
         </div>
       </section>

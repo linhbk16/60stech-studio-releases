@@ -17,7 +17,7 @@ export function WindowsDownload() {
   if (canDownload) {
     return (
       <>
-        <a className="button" href={site.windowsRelease.installerUrl}>Tải DayO cho Windows <span aria-hidden="true">↓</span></a>
+        <a className="button button-orange button-big" href={site.windowsRelease.installerUrl}>Tải Dayo cho Windows <span aria-hidden="true">↓</span></a>
         <a className="text-link" href={site.windowsRelease.releaseUrl}>Xem bản phát hành <span aria-hidden="true">↗</span></a>
       </>
     );
@@ -25,7 +25,7 @@ export function WindowsDownload() {
 
   return (
     <p className="windows-notice">
-      DayO dành cho máy tính Windows 64-bit. Mở trang này trên máy tính Windows để tải ứng dụng.
+      Dayo dành cho máy tính Windows 64-bit. Mở trang này trên máy tính Windows để tải ứng dụng.
     </p>
   );
 }

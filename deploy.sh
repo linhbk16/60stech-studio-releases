@@ -21,9 +21,8 @@ EOF
 
 tar -czf - -C out . | ssh "$HOST" "mkdir -p $BASE/$NAME && tar -xzf - -C $BASE/$NAME"
 
-ssh "$HOST" bash -s -- "$NAME" "$HASHES" "$CADDY" <<'EOF'
+{ printf 'NAME=%q\nHASHES=%q\nCADDY=%q\n' "$NAME" "$HASHES" "$CADDY"; cat <<'EOF'; } | ssh "$HOST" bash -s
 set -euo pipefail
-NAME=$1 HASHES=$2 CADDY=$3
 cp "$CADDY" "$CADDY.bak-truoc-$NAME"
 awk -v name="$NAME" -v hashes="$HASHES" '
   /^dayo\.com\.vn \{/ { inside = 1 }
@@ -36,7 +35,7 @@ diff "$CADDY" /tmp/Caddyfile.new | cut -c1-160 || true
 docker exec -i deploy-reverse-proxy-1 sh -c 'cat > /tmp/C && caddy validate --config /tmp/C --adapter caddyfile' < /tmp/Caddyfile.new >/dev/null 2>&1 \
   || { echo "Caddy config is not valid, nothing changed"; exit 1; }
 cat /tmp/Caddyfile.new > "$CADDY"
-docker exec deploy-reverse-proxy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile 2>/dev/null
+docker exec deploy-reverse-proxy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile </dev/null 2>/dev/null
 echo "ROLLBACK: cat $CADDY.bak-truoc-$NAME > $CADDY && docker exec deploy-reverse-proxy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile"
 EOF
 
